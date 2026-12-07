@@ -14,7 +14,7 @@ import (
 	_ "github.com/go-sql-driver/mysql"
 	"github.com/jinzhu/configor"
 
-	"./tools"
+	"github.com/5731la/imgsrvr/server/selector/modules/ProjectMoocow/tools"
 )
 
 var config = struct {
@@ -37,7 +37,7 @@ const (
 	precision   int    = 5
 )
 
-//var allChannelIDs = map[string]string{}
+// var allChannelIDs = map[string]string{}
 var allChannelIDs []channelInfo
 
 type channelInfo struct {
@@ -106,7 +106,7 @@ func main() {
 	discord.AddHandler(func(discord *discordgo.Session, ready *discordgo.Ready) {
 		servers := discord.State.Guilds
 
-		err = discord.UpdateStatus(2, fmt.Sprintf("Pin all the things! | %vhelp | Pinning in %v servers!",
+		err = discord.UpdateGameStatus(2, fmt.Sprintf("Pin all the things! | %vhelp | Pinning in %v servers!",
 			config.Prefix, len(servers)))
 		if err != nil {
 			log.Errorln("Error attempting to set my status")

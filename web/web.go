@@ -8,8 +8,9 @@ import (
 	"io/ioutil"
 	"path"
 	"sync"
+	"time"
 
-	"../tools"
+	"github.com/5731la/imgsrvr/server/selector/modules/ProjectMoocow/tools"
 	"github.com/bwmarrin/discordgo"
 	_ "github.com/go-sql-driver/mysql"
 )
@@ -18,7 +19,7 @@ const (
 	pinReaction string = "📌"
 )
 
-//MsgStruct is a struct to hold all essential information for the template
+// MsgStruct is a struct to hold all essential information for the template
 type MsgStruct struct {
 	Author  string
 	Content string
@@ -28,7 +29,7 @@ type MsgStruct struct {
 	Time    string
 }
 
-//SQLInfo is a struct that contains info to connect to SQL
+// SQLInfo is a struct that contains info to connect to SQL
 type SQLInfo struct {
 	User     string
 	Password string
@@ -36,7 +37,7 @@ type SQLInfo struct {
 	Port     string
 }
 
-//MsgTmpl is a struct that can hold a templated set of messages
+// MsgTmpl is a struct that can hold a templated set of messages
 type MsgTmpl struct {
 	Messages string
 }
@@ -47,7 +48,7 @@ type APIErrorMessage struct {
 	Message string `json:"message"`
 }
 
-//Webpage is a function that returns an HTML file as a string to be sent to a user.
+// Webpage is a function that returns an HTML file as a string to be sent to a user.
 func Webpage(serverID, channelID string, discord *discordgo.Session, sql SQLInfo, tmplPath string) (string, error) {
 	var output string
 
@@ -195,5 +196,5 @@ func msgToStruct(message *discordgo.Message) MsgStruct {
 		message.GuildID,
 		message.ChannelID,
 		message.ID,
-		string(message.Timestamp)}
+		message.Timestamp.Format(time.RFC3339)}
 }
