@@ -9,7 +9,7 @@ import (
 	"path"
 	"sync"
 
-	"../tools"
+	"github.com/5731la/imgsrvr/server/selector/modules/ProjectMoocow/tools"
 	"github.com/bwmarrin/discordgo"
 	_ "github.com/go-sql-driver/mysql"
 )

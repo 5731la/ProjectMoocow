@@ -14,7 +14,7 @@ import (
 	_ "github.com/go-sql-driver/mysql"
 	"github.com/jinzhu/configor"
 
-	"./tools"
+	"github.com/5731la/imgsrvr/server/selector/modules/ProjectMoocow/tools"
 )
 
 var config = struct {
