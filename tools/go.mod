@@ -1,4 +1,4 @@
-module github.com/gidoBOSSftw5731/ProjectMoocow/tools
+module github.com/5731la/ProjectMoocow/tools
 
 go 1.16
 

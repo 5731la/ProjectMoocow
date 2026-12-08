@@ -1,11 +1,11 @@
-module github.com/gidoBOSSftw5731/ProjectMoocow
+module github.com/5731la/ProjectMoocow
 
 go 1.16
 
 require (
+	github.com/5731la/ProjectMoocow/tools v0.0.0-20221004150949-81430c56fdc0
 	github.com/BurntSushi/toml v1.2.1 // indirect
 	github.com/bwmarrin/discordgo v0.26.1
-	github.com/gidoBOSSftw5731/ProjectMoocow/tools v0.0.0-20221004150949-81430c56fdc0
 	github.com/gidoBOSSftw5731/log v0.0.0-20210527210830-1611311b4b64
 	github.com/go-sql-driver/mysql v1.7.0
 	github.com/gorilla/mux v1.8.0
@@ -16,4 +16,4 @@ require (
 
 )
 
-replace github.com/gidoBOSSftw5731/ProjectMoocow/tools => ./tools
+replace github.com/5731la/ProjectMoocow/tools => ./tools

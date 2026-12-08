@@ -10,10 +10,10 @@ import (
 	"reflect"
 	"sort"
 	"sync"
+	"time"
 
+	"github.com/5731la/ProjectMoocow/tools"
 	"github.com/bwmarrin/discordgo"
-	"github.com/gidoBOSSftw5731/ProjectMoocow/tools"
-	"github.com/gidoBOSSftw5731/log"
 	_ "github.com/go-sql-driver/mysql"
 )
 
@@ -190,15 +190,7 @@ func pinsWithInfo(serverID, channelID string, discord *discordgo.Session, sqlInf
 
 	// sort structs by date so the format is consistent
 	sort.Slice(messages, func(i, j int) bool {
-		t, err := messages[i].Timestamp.Parse()
-		if err != nil {
-			log.Errorln("Error parsing dgo timestamp", err)
-		}
-		ts, err := messages[j].Timestamp.Parse()
-		if err != nil {
-			log.Errorln("Error parsing dgo timestamp", err)
-		}
-		return t.Before(ts)
+		return messages[i].Timestamp.Before(messages[j].Timestamp)
 	})
 
 	reverseAny(messages)
@@ -213,7 +205,7 @@ func msgToStruct(message *discordgo.Message) MsgStruct {
 		message.GuildID,
 		message.ChannelID,
 		message.ID,
-		string(message.Timestamp)}
+		message.Timestamp.Format(time.RFC3339)}
 }
 
 // credit https://stackoverflow.com/a/28058324

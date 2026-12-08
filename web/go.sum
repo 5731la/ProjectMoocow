@@ -1,3 +1,5 @@
+github.com/5731la/log v0.0.0-20210527210830-1611311b4b64 h1:74QoSIXPxYTkLcH2COJ9y4nYo9lQvw7d8pYs5hhryU8=
+github.com/5731la/log v0.0.0-20210527210830-1611311b4b64/go.mod h1:G1R+U9y4INZxbbeyDF6S6aKG5yomZMocSriUI+52uJA=
 github.com/BurntSushi/toml v0.3.1 h1:WXkYYl6Yr3qBf1K79EBnL4mak0OimBfB0XUf9Vl28OQ=
 github.com/BurntSushi/toml v0.3.1/go.mod h1:xHWCNGjB5oqiDr8zfno3MHue2Ht5sIBksp03qcyfWMU=
 github.com/bwmarrin/discordgo v0.23.2 h1:BzrtTktixGHIu9Tt7dEE6diysEF9HWnXeHuoJEt2fH4=

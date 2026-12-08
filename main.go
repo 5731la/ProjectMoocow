@@ -17,7 +17,7 @@ import (
 	"github.com/gorilla/mux"
 	"github.com/jinzhu/configor"
 
-	"github.com/gidoBOSSftw5731/ProjectMoocow/tools"
+	"github.com/5731la/ProjectMoocow/tools"
 )
 
 var config = struct {
